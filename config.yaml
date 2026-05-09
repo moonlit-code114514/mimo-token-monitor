@@ -1,0 +1,60 @@
+# MiMo Token Monitor 配置
+
+app:
+  name: "MiMo Token Monitor"
+  version: "0.1.0"
+
+scraper:
+  interval_minutes: 5
+  timeout_seconds: 30
+  headless: true
+  base_url: "https://platform.xiaomimimo.com"
+
+widget:
+  width: 320
+  height: 200
+  opacity: 0.92
+  always_on_top: true
+  position: "top_right"  # top_right | top_left | bottom_right | bottom_left
+
+database:
+  path: "data/mimo_usage.db"
+
+alerts:
+  default_rules:
+    - name: "剩余配额低 - 警告"
+      rule_type: "remaining_pct"
+      threshold: 20
+      severity: "warning"
+      cooldown_minutes: 60
+    - name: "剩余配额低 - 严重"
+      rule_type: "remaining_pct"
+      threshold: 10
+      severity: "critical"
+      cooldown_minutes: 30
+    - name: "日用量突增"
+      rule_type: "daily_surge"
+      threshold: 50
+      severity: "warning"
+      cooldown_minutes: 120
+    - name: "即将过期"
+      rule_type: "expiry_days"
+      threshold: 7
+      severity: "warning"
+      cooldown_minutes: 1440
+
+model_multipliers:
+  "mimo-v2.5-pro": 2.0
+  "mimo-v2.5": 1.0
+  "mimo-v2-flash": 1.0
+  "mimo-v2-omni": 1.0
+  "mimo-v2.5-tts": 0.0
+  "mimo-v2.5-tts-mini": 0.0
+  "_default": 1.0
+
+off_peak:
+  enabled: true
+  start_hour: 0
+  end_hour: 8
+  multiplier: 0.8
+  timezone: "Asia/Shanghai"

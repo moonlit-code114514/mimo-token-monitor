@@ -1,0 +1,41 @@
+# MiMo 控制台 CSS 选择器配置
+# 网页改版时只需更新此文件，无需修改代码
+
+login:
+  url: "https://platform.xiaomimimo.com/#/login"
+  selectors:
+    phone_input: 'input[placeholder*="手机号"], input[placeholder*="phone"], input[type="tel"]'
+    password_input: 'input[placeholder*="密码"], input[placeholder*="password"], input[type="password"]'
+    login_button: 'button:has-text("登录"), button:has-text("Login"), button[type="submit"]'
+    captcha_checkbox: 'input[type="checkbox"]'
+
+usage_page:
+  url: "https://platform.xiaomimimo.com/#/console/usage"
+  selectors:
+    # 用量表格 - 每行代表一天的数据
+    usage_table: 'table, .el-table, .ant-table'
+    usage_rows: 'table tbody tr, .el-table__body tr, .ant-table-tbody tr'
+    # 列索引 (0-based)
+    date_column: 0
+    model_column: 1
+    input_tokens_column: 2
+    output_tokens_column: 3
+    total_tokens_column: 4
+    request_count_column: 5
+    # 备用选择器
+    fallback_usage_cards: '.stat-card, .data-card, .usage-card'
+    fallback_token_value: '.token-count, .value, .number'
+
+plan_page:
+  url: "https://platform.xiaomimimo.com/#/console/plan-manage"
+  selectors:
+    # Credit Plan 信息
+    total_credits: '.total-credits, .plan-total, [class*="total"]'
+    used_credits: '.used-credits, .plan-used, [class*="used"]'
+    remaining_credits: '.remaining-credits, .plan-remaining, [class*="remaining"]'
+    expiry_date: '.expiry-date, .plan-expiry, [class*="expir"]'
+    # 进度条
+    progress_bar: '.progress-bar, .el-progress-bar, .plan-progress'
+    # API Key 显示区域
+    api_key_display: '.api-key, .key-value, [class*="apikey"]'
+    base_url_display: '.base-url, .endpoint, [class*="baseUrl"]'
